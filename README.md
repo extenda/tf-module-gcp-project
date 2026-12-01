@@ -76,7 +76,7 @@ Requires Terraform >= 1.3. The module is built on [terraform-google-project-fact
 | pact\_project\_id | GCP project that contains secrets for pact-broker | `string` | `"platform-prod-2481"` | no |
 | pactbroker\_pass\_secret | GCP secret name for pact-broker password | `string` | `"pactbroker_ro_password"` | no |
 | pactbroker\_user\_secret | GCP secret name for pact-broker user | `string` | `"pactbroker_ro_username"` | no |
-| parent\_project\_common\_iam\_roles | List of IAM Roles to assign to every Services Service Account on the parent (tribe) project | `list(string)` | <pre>[<br>  "roles/monitoring.metricWriter",<br>  "roles/logging.logWriter",<br>  "roles/monitoring.viewer",<br>  "roles/cloudtrace.agent"<br>]</pre> | no |
+| parent\_project\_common\_iam\_roles | List of IAM Roles to assign to every Services Service Account on the parent (tribe) project. Empty by default, since services no longer run in the tribe project | `list(string)` | `[]` | no |
 | parent\_project\_iam\_roles | List of IAM Roles to add to the parent project | `list(string)` | <pre>[<br>  "roles/monitoring.admin",<br>  "roles/iam.serviceAccountUser"<br>]</pre> | no |
 | parent\_project\_id | ID of the project to which add additional IAM roles for current project's CI/CD service account. Ignore if empty | `string` | `""` | no |
 | pipeline\_project\_id | GCP project that contains secrets for webhook url | `string` | `"pipeline-secrets-1136"` | no |
