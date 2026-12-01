@@ -223,9 +223,9 @@ variable common_iam_roles {
 }
 
 variable parent_project_common_iam_roles {
-  description = "List of IAM Roles to assign to every Services Service Account on the parent (tribe) project"
+  description = "List of IAM Roles to assign to every Services Service Account on the parent (tribe) project. Empty by default, since services no longer run in the tribe project"
   type        = list(string)
-  default     = ["roles/monitoring.metricWriter", "roles/logging.logWriter", "roles/monitoring.viewer", "roles/cloudtrace.agent"]
+  default     = []
 }
 
 variable create_service_sa {
